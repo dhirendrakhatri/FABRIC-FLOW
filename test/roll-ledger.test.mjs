@@ -35,9 +35,11 @@ test("rejects zero, fractional and unsafe quantities", () => {
 });
 
 test("does not confuse roll IDs matching object prototype keys", () => {
-  assert.deepEqual(calculateBalances([
+  const balances = calculateBalances([
     { id: "1", rollId: "__proto__", type: "receive", millimetres: 1000 },
-  ]), { "__proto__": 1000 });
+  ]);
+  assert.equal(Object.hasOwn(balances, "__proto__"), true);
+  assert.equal(balances["__proto__"], 1000);
 });
 
 test("rejects balance overflow", () => {
