@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <title>Bulk entry · Fabric Job Work</title>
+  <link rel="stylesheet" href="/assets/bulk.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/bulk-style.css">
+  <script src="/receipt-fields.js" defer></script>
+  <script type="module" src="/assets/bulk.js"></script>
+</head>
+<body class="bulk-page">
+  <main>
+    <header class="top">
+      <div><h1>Bulk fabric entry</h1><p class="subtitle">Paste a batch from Excel and review the fold-100 metres before saving.</p></div>
+      <a class="button" href="/">Back to tracker</a>
+    </header>
+    <section class="panel" aria-labelledby="batch-heading">
+      <div class="section-head"><h2 id="batch-heading">Batch details</h2></div>
+      <div class="batch-fields">
+        <label>Job worker<select id="bulk-worker" disabled></select></label>
+        <label>Fabric quality<select id="bulk-account" disabled></select></label>
+        <label>Movement<select id="bulk-movement"><option value="">Choose movement</option><option value="out">Greige outward</option><option value="in">Processed inward</option><option value="reversal">Receipt reversal</option></select></label>
+      </div>
+      <receipt-fields id="bulk-receipt" hidden></receipt-fields>
+    </section>
+    <section class="panel" aria-labelledby="grid-heading">
+      <div class="section-head"><h2 id="grid-heading">Excel rows</h2><button class="button" type="button" id="clear-grid" disabled>Clear grid</button></div>
+      <p class="hint" id="paste-help">Choose a movement to see which columns to copy.</p>
+      <label class="paste-field">Paste from Excel<textarea id="paste-excel" rows="2" aria-describedby="paste-help" placeholder="Click here and press Ctrl+V" disabled></textarea></label>
+      <div id="bulk-grid" aria-label="Editable Univer spreadsheet" aria-busy="true"><p id="grid-loading" class="hint">Loading the spreadsheet…</p></div>
+      <div class="controls"><button class="button primary" type="button" id="review-batch" disabled>Review fold-100 metres</button><span id="grid-status" role="status" class="hint"></span></div>
+    </section>
+    <section class="panel" id="bulk-review" aria-labelledby="review-heading" hidden>
+      <div class="section-head"><h2 id="review-heading" tabindex="-1">Review batch</h2><button class="button primary" type="button" id="save-batch" disabled>Save batch</button></div>
+      <p id="review-summary" class="muted"></p>
+      <p id="review-settlement" class="hint" hidden></p>
+      <ul id="review-errors" class="warning-list" hidden></ul>
+      <p id="review-invoices" class="invoice-warning" hidden></p>
+      <div class="table-wrap" tabindex="0"><table><thead><tr id="review-headings"></tr></thead><tbody id="review-rows"></tbody></table></div>
+    </section>
+    <p id="bulk-error" class="form-error" role="alert" hidden></p>
+    <p id="bulk-success" role="status" hidden></p>
+  </main>
+</body>
+</html>

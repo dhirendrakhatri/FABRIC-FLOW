@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <title>Sign in · Fabric Job Work</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/signin.js" defer></script>
+</head>
+<body>
+  <main class="signin-page">
+    <div class="top"><div><h1>Fabric Job Work</h1><p class="subtitle">Sign in to the fabric ledger</p></div></div>
+    <section class="panel">
+      <form id="signin-form">
+        <div class="fields">
+          <label class="wide">Sign-in name<input name="username" autocomplete="username" required></label>
+          <label class="wide">Password<input name="password" type="password" autocomplete="current-password" required></label>
+        </div>
+        <p id="signin-error" class="form-error" role="alert" hidden></p>
+        <div class="form-actions"><button class="button primary" type="submit">Sign in</button></div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
